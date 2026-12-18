@@ -1,0 +1,12 @@
+{
+  "name": "sarab-tools-bot",
+  "version": "1.0.0",
+  "description": "SARAB Tools bot - single-file Node bot",
+  "main": "sarab-tools-bot.js",
+  "scripts": {
+    "start": "node sarab-tools-bot.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
