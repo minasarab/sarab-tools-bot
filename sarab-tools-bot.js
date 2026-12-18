@@ -2827,6 +2827,10 @@ async function setupBot() {
 }
 
 async function dispatchUpdate(u) {
+  // البوت ده للخاص بس. أي رسالة أو زرار جاي من جروب/سوبر جروب/قناة يتجاهل خالص:
+  // مفيش رد، مفيش منيو، مفيش بوابة اشتراك، مفيش أزرار. (طلب مينا، 17 ديسمبر)
+  const _chat = (u.message && u.message.chat) || (u.callback_query && u.callback_query.message && u.callback_query.message.chat) || null;
+  if (_chat && _chat.type && _chat.type !== 'private') return;
   if (u.message) {
     const chatId = u.message.chat.id;
     const userId = u.message.from ? u.message.from.id : 0;
